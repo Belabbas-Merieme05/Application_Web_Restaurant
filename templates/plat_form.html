@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ titre }}</h1>
+<form class="panel form" method="post" enctype="multipart/form-data">
+  <label>Nom du plat<input name="nom" required value="{{ plat.nom if plat else '' }}"></label>
+  <label>Prix (DH)<input name="prix" type="number" step="0.01" min="0.01" required value="{{ plat.prix if plat else '' }}"></label>
+  {% if plat %}<img class="thumb" src="{{ url_for('static', filename='img/plats/' ~ plat.id ~ '.jpg') }}" alt="" onerror="this.remove()">{% endif %}
+  <label>Photo du plat (facultatif){% if plat %} — remplace l'actuelle{% endif %}<input type="file" name="photo" accept="image/*"></label>
+  <label class="check"><input type="checkbox" name="disponible" {% if not plat or plat.disponible %}checked{% endif %}> Disponible</label>
+  <div class="form-actions"><button class="btn">Enregistrer</button>
+  <a class="btn btn-outline" href="{{ url_for('index') }}">Annuler</a></div>
+</form>
+{% endblock %}

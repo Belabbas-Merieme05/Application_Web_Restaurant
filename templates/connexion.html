@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Connexion - {{ site.nom }}{% endblock %}
+{% block content %}
+<h1>Espace gestion</h1>
+<form class="panel form" method="post" action="{{ url_for('connexion', next=suivant) }}">
+  <p>Cette partie est réservée au personnel du restaurant.</p>
+  <label>Mot de passe<input type="password" name="mot_de_passe" required autofocus></label>
+  <div class="form-actions"><button class="btn">Se connecter</button>
+  <a class="btn btn-outline" href="{{ url_for('accueil') }}">Retour à l'accueil</a></div>
+</form>
+{% endblock %}

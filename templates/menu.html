@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Menu - {{ site.nom }}{% endblock %}
+{% block content %}
+<section class="panel" id="menu">
+  <h2>Notre menu</h2>
+  <div class="menu-grid">
+    {% for p in plats %}
+    <article class="dish">
+      <div class="dish-img">
+        <img src="{{ url_for('static', filename='img/plats/' ~ p.id ~ '.jpg') }}" alt="{{ p.nom }}" onerror="this.remove()">
+      </div>
+      <div class="dish-body"><strong>{{ p.nom }}</strong><span>{{ "%.2f"|format(p.prix) }} DH</span></div>
+    </article>
+    {% else %}<p>Le menu sera bientôt disponible.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="panel gallery">
+  <h2>Notre ambiance</h2>
+  <div class="gallery-grid">
+    {% for i in range(1, 4) %}
+    <div class="g-item"><img src="{{ url_for('static', filename='img/galerie' ~ i ~ '.jpg') }}" alt="Restaurant" onerror="this.remove()"></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

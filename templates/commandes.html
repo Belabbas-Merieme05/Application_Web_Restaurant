@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Gestion des commandes</h1>
+<div class="panel table-wrap"><table><tr><th>N°</th><th>Table</th><th>Plats</th><th>Total</th><th>État</th><th>Paiement</th><th>Actions</th></tr>
+{% for c in commandes %}<tr><td>#{{ c.id }}</td><td>{{ c.numero }}</td><td>{% for l in c.lignes %}{{ l.quantite }} × {{ l.nom }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td><td>{{ "%.2f"|format(c.total) }} DH</td><td>{{ "En cours" if c.statut_commande == "en cours" else "Terminée" }}</td><td><span class="badge {{ 'ok' if c.payee else 'ko' }}">{{ "Payée" if c.payee else "Non payée" }}</span></td>
+<td><div class="actions">
+<form method="post" action="{{ url_for('changer_statut', commande_id=c.id) }}"><select name="statut"><option value="en cours" {% if c.statut_commande=='en cours' %}selected{% endif %}>En cours</option><option value="terminee" {% if c.statut_commande=='terminee' %}selected{% endif %}>Terminée</option></select><button class="btn btn-sm btn-outline">Enregistrer</button></form>
+{% if not c.payee %}<form method="post" action="{{ url_for('payer_commande', commande_id=c.id) }}"><button class="btn btn-sm btn-success">Marquer payée</button></form>{% endif %}
+</div></td></tr>{% else %}<tr><td colspan="7">Aucune commande.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

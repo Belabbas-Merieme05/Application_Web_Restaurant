@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Problème de connexion à la base de données</h1>
+<div class="panel">
+  <p>L'application n'arrive pas à utiliser MySQL. Vérifiez que :</p>
+  <ul>
+    <li>MySQL (ou XAMPP) est démarré ;</li>
+    <li>le fichier <code>schema.sql</code> a été exécuté (base <code>restaurant_db</code>) ;</li>
+    <li>l'utilisateur et le mot de passe dans <code>app.py</code> sont corrects.</li>
+  </ul>
+  <p><small>Détail technique : {{ detail }}</small></p>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Réserver une table</h1>
+<form class="panel form" method="post">
+  <label>Nom du client<input name="nom_client" required value="{{ form.get('nom_client', '') }}"></label>
+  <label>Date<input type="date" name="date_resa" min="{{ aujourdhui }}" required value="{{ form.get('date_resa', '') }}"></label>
+  <label>Heure<input type="time" name="heure_resa" required value="{{ form.get('heure_resa', '') }}"></label>
+  <label>Nombre de personnes<input type="number" name="nb_personnes" min="1" required value="{{ form.get('nb_personnes', '') }}"></label>
+  <label>Table<select name="id_table" required><option value="">Choisir une table</option>{% for t in tables %}<option value="{{ t.id }}" {% if form.get('id_table') == t.id|string %}selected{% endif %}>Table {{ t.numero }} — {{ t.places }} places</option>{% endfor %}</select></label>
+  <div class="form-actions"><button class="btn">Confirmer la réservation</button>
+  <a class="btn btn-outline" href="{{ url_for('accueil') }}">Annuler</a></div>
+</form>
+{% endblock %}

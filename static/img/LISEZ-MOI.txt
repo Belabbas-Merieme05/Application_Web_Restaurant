@@ -1,0 +1,12 @@
+PHOTOS (facultatif - sans photo, l'app affiche des couleurs a la place)
+
+Mettez vos photos ICI (format .jpg) avec ces noms exacts :
+
+  hero.jpg        -> grande image du haut de la page d'accueil (resto / ambiance)
+  galerie1.jpg ... galerie4.jpg  -> photos de la salle / ambiance
+  plats/1.jpg, plats/2.jpg ...   -> photo de chaque plat
+                                    (le numero = l'id du plat dans la base :
+                                     1 = Salade marocaine, 2 = Tajine poulet,
+                                     3 = Couscous, 4 = Jus orange)
+
+Utilisez des photos libres de droits (Unsplash, Pexels) ou vos propres photos.

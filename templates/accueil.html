@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Bienvenue - {{ site.nom }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Bienvenue chez {{ site.nom }}</h1>
+    <p>Grillades, plats généreux et produits frais, à {{ site.ville }}.</p>
+    <a class="btn btn-lg" href="{{ url_for('ajouter_reservation') }}">Réserver une table →</a>
+  </div>
+</section>
+{% endblock %}
