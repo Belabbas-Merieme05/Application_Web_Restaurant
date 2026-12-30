@@ -47,8 +47,8 @@ DUREE_RESERVATION = timedelta(hours=2)  # une table est occupée 2h après l'heu
 
 # Informations du restaurant (affichées sur toutes les pages) : modifiez ici.
 SITE = {
-    "nom": "Food",
-    "ville": "Berkane, Maroc",
+    "Nom": "Food",
+    "Ville": "Berkane, Maroc",
     "instagram_nom": "@food.berkane",
     "instagram_url": "https://www.instagram.com/",   # mettre le lien exact du compte
     "facebook_nom": "Food Berkane",
